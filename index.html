@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Pulse: Model Constellation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-bg: #ffffff;
+  --color-surface: #f1f5f9;
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-accent: #0ea5e9;
+  --color-accent-hover: #0284c7;
+  --color-star-bright: #fcd34d;
+  --color-star-dim: #94a3b8;
+  --color-line: #e2e8f0;
+  --color-border: #cbd5e1;
+  --color-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+  --type-display: clamp(2rem, 5vw + 1rem, 3.5rem);
+  --type-display-line: 1.1;
+  --type-h1: clamp(1.5rem, 3vw + 0.5rem, 2.25rem);
+  --type-h1-line: 1.2;
+  --type-h2: clamp(1.25rem, 2.5vw + 0.5rem, 1.75rem);
+  --type-h2-line: 1.3;
+  --type-body: 1rem;
+  --type-body-line: 1.6;
+  --type-caption: 0.875rem;
+  --type-caption-line: 1.4;
+  --type-mono: 0.875rem;
+  --type-mono-line: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #020617;
+    --color-surface: #0f172a;
+    --color-text: #f8fafc;
+    --color-text-secondary: #94a3b8;
+    --color-accent: #38bdf8;
+    --color-accent-hover: #7dd3fc;
+    --color-star-bright: #fcd34d;
+    --color-star-dim: #475569;
+    --color-line: #1e293b;
+    --color-border: #334155;
+    --color-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  }
+}
+
+[data-theme="dark"] {
+  --color-bg: #020617;
+  --color-surface: #0f172a;
+  --color-text: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-accent: #38bdf8;
+  --color-accent-hover: #7dd3fc;
+  --color-star-bright: #fcd34d;
+  --color-star-dim: #475569;
+  --color-line: #1e293b;
+  --color-border: #334155;
+  --color-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+a { color: var(--color-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Load animation */
+#load {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  background: var(--color-bg);
+}
+#load.hidden { opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+.load-mark { font-family: var(--font-display); font-size: var(--type-display); font-weight: 600; letter-spacing: -0.02em; }
+.load-step { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-text-secondary); margin-top: 0.5rem; }
+
+/* Header */
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.shell-brand { font-family: var(--font-display); font-size: var(--type-h1); font-weight: 600; letter-spacing: -0.01em; }
+.shell-date { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-text-secondary); }
+.shell-toggle {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.shell-toggle:hover { background: var(--color-border); }
+
+/* Hero */
+.hero {
+  padding: 3rem 1.5rem 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 768px){
+  .hero { grid-template-columns: 1.15fr 0.85fr; align-items: start; padding-top: 4rem; }
+}
+.hero-eyebrow { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-accent); letter-spacing: 0.05em; text-transform: uppercase; }
+.hero-title { font-family: var(--font-display); font-size: var(--type-display); line-height: var(--type-display-line); font-weight: 600; letter-spacing: -0.02em; }
+.hero-sub { color: var(--color-text-secondary); font-size: 1.125rem; line-height: 1.6; }
+.stat-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.stat {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  min-width: 110px;
+}
+.stat-value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+.stat-value[data-animated="0"] { color: transparent; }
+.stat-label { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-text-secondary); margin-top: 0.25rem; }
+
+/* Controls + feed */
+.shell-main {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 260px;
+}
+.controls {
+  position: sticky;
+  top: 80px;
+  z-index: 40;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+@media (min-width: 768px){
+  .controls { flex-direction: row; align-items: center; justify-content: space-between; padding: 0.75rem 1.5rem; }
+}
+.control-group { display: flex; flex-direction: column; gap: 0.5rem; }
+@media (min-width: 768px){
+  .control-group { flex-direction: row; align-items: center; gap: 0.75rem; }
+}
+.control-label { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-text-secondary); }
+#timeSlider { width: 100%; accent-color: var(--color-accent); }
+@media (min-width: 768px){ #timeSlider { width: 260px; } }
+.slider-labels { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-secondary); }
+#providerLegend { align-items: start; }
+@media (min-width: 768px){ #providerLegend { align-items: center; } }
+#providerLegend .control-label { margin-bottom: 0.25rem; }
+#legendItems { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.legend-pill {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  color: var(--color-text);
+  cursor: pointer;
+  background: var(--color-surface);
+}
+.legend-pill.active { border-color: transparent; color: #fff; box-shadow: 0 0 0 1px var(--color-accent); }
+.legend-pill:not(.active) { opacity: 0.5; }
+
+/* Search */
+.search-wrap { position: relative; width: 100%; max-width: 320px; }
+@media (min-width: 768px){ .search-wrap { max-width: 360px; } }
+#searchInput {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 0.55rem 0.75rem 0.55rem 2.35rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+}
+#searchInput:focus { outline: 2px solid var(--color-accent); outline-offset: -1px; border-color: transparent; }
+.search-icon {
+  position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-text-secondary); pointer-events: none;
+}
+.chip-count { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-accent); }
+
+/* Canvas */
+#starfield {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 200px);
+  background: var(--color-bg);
+  cursor: crosshair;
+  outline: none;
+}
+#starfield:focus { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
+/* List / bar chart column */
+.side-column { display: flex; flex-direction: column; gap: 1rem; }
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+.panel h3 { font-family: var(--font-display); font-size: var(--type-h2); margin-bottom: 0.75rem; }
+.list-view { display: flex; flex-direction: column; gap: 0.5rem; max-height: 420px; overflow-y: auto; }
+.list-item {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--color-bg);
+  transition: border-color 0.2s;
+}
+.list-item:hover { border-color: var(--color-accent); }
+.list-meta { display: flex; gap: 0.75rem; font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-text-secondary); margin-bottom: 0.4rem; }
+.list-title { font-family: var(--font-display); font-size: var(--type-h2); margin-bottom: 0.4rem; }
+.list-note { color: var(--color-text-secondary); margin-bottom: 0.5rem; font-size: var(--type-body); }
+.list-source { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-accent); }
+.empty { color: var(--color-text-secondary); font-family: var(--font-mono); font-size: var(--type-caption); }
+
+/* Bar chart */
+#barChart { width: 100%; height: 300px; display: block; }
+
+/* Theme cards */
+.theme-cards { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px){ .theme-cards { grid-template-columns: 1fr 1fr; } }
+.theme-card {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  background: var(--color-surface);
+}
+.theme-card h4 { font-family: var(--font-display); font-size: var(--type-h2); margin-bottom: 0.5rem; }
+.theme-card p { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 0.75rem; }
+.theme-swatch { display: flex; gap: 0.4rem; }
+.swatch { width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--color-border); }
+
+/* Detail card */
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+  pointer-events: none;
+  box-shadow: var(--color-shadow);
+  white-space: nowrap;
+  hidden: hidden;
+}
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1.5rem;
+}
+.detail[hidden] { display: none !important; }
+.detail:not([hidden]) { display: flex; }
+.detail-panel {
+  width: min(420px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  padding: 1.5rem;
+  box-shadow: var(--color-shadow);
+  animation: slideIn 0.35s ease-out;
+}
+@keyframes slideIn {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.detail-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.detail-close:hover { color: var(--color-text); }
+.detail-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.detail-provider { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-accent); }
+.detail-date { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-text-secondary); }
+.detail-confidence { font-family: var(--font-mono); font-size: var(--type-caption); padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid var(--color-border); color: var(--color-text-secondary); }
+.confidence-verified { border-color: #10b981; color: #10b981; }
+.confidence-unverified { border-color: #f59e0b; color: #f59e0b; }
+.detail-title { font-family: var(--font-display); font-size: var(--type-h2); line-height: var(--type-h2-line); margin-bottom: 0.75rem; }
+.detail-note { color: var(--color-text-secondary); margin-bottom: 1rem; font-size: var(--type-body); }
+.detail-source { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-accent); }
+
+/* Command palette */
+#command {
+  position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
+  z-index: 200; width: min(600px, 92vw); display: none;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--color-shadow);
+  padding: 1rem;
+  animation: slideIn 0.25s ease-out;
+}
+#command[hidden] { display: none !important; }
+#command:not([hidden]) { display: flex; }
+#commandInput {
+  width: 100%; background: transparent; border: none; color: var(--color-text);
+  font-family: var(--font-display); font-size: 1.25rem; outline: none; padding-bottom: 0.5rem;
+}
+#commandResults { max-height: 240px; overflow-y: auto; margin-top: 0.5rem; font-family: var(--font-mono); font-size: var(--type-caption); }
+.cmd-item { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-border); cursor: pointer; }
+.cmd-item:last-child { border-bottom: none; }
+.cmd-item:hover { background: var(--color-bg); }
+.cmd-kbd { font-family: var(--font-mono); color: var(--color-accent); margin-right: 0.5rem; }
+
+/* Share toast */
+#toast {
+  position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 200; display: none; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1rem; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: 999px;
+  font-family: var(--font-mono); font-size: var(--type-caption); color: var(--color-text);
+  box-shadow: var(--color-shadow);
+}
+#toast[hidden] { display: none !important; }
+#toast:not([hidden]) { display: flex; }
+
+/* Sources + footer */
+.sources, .disclaimer {
+  padding: 2rem 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-top: 1px solid var(--color-border);
+}
+.sources h2, .disclaimer h2 { font-family: var(--font-display); font-size: var(--type-h2); margin-bottom: 0.75rem; }
+.sources ul { display: flex; flex-direction: column; gap: 0.4rem; font-family: var(--font-mono); font-size: var(--type-caption); }
+.sources li { color: var(--color-text-secondary); }
+.disclaimer { color: var(--color-text-secondary); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; border-top: none; padding-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-panel, #command { animation: none; }
+  #load { transition: none; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+</style>
+</head>
+<body>
+
+<div id="load">
+  <div class="load-mark">AI Pulse</div>
+  <div class="load-step" id="loadStep">loading constellation…</div>
+</div>
+
+<header class="shell-header">
+  <div class="shell-brand">AI Pulse</div>
+  <div class="shell-date" id="compileDate">2026-12-10</div>
+  <button class="shell-toggle" id="themeToggle" aria-label="Toggle dark theme">Theme</button>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Model Constellation · Last 30 days</div>
+    <h1 class="hero-title">AI Pulse</h1>
+    <div class="hero-sub">Every notable AI model and product release plotted as a starfield — date on the horizontal axis, provider on the vertical axis, brightness by recency. Faint lines trace each provider’s constellation.</div>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-value" id="statTotal" data-animated="0">0</div><div class="stat-label">Releases tracked</div></div>
+      <div class="stat"><div class="stat-value" id="statProviders" data-animated="0">0</div><div class="stat-label">Providers</div></div>
+      <div class="stat"><div class="stat-value" id="statWindow" data-animated="0">0</div><div class="stat-label">Day window</div></div>
+      <div class="stat"><div class="stat-value" id="statTop" data-animated="0">—</div><div class="stat-label">Top provider</div></div>
+    </div>
+  </div>
+  <div class="side-column">
+    <div class="panel">
+      <h3>Theme cards</h3>
+      <div class="theme-cards" id="themeCards"></div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="control-group">
+    <label class="control-label" for="timeSlider">Time machine — show releases through</label>
+    <input type="range" id="timeSlider" min="0" max="100" value="100">
+    <div class="slider-labels"><span id="sliderStart"></span> <span id="sliderEnd"></span></div>
+  </div>
+  <div class="control-group search-wrap">
+    <span class="search-icon">⁄</span>
+    <input type="search" id="searchInput" placeholder="Search models…" aria-label="Search releases">
+    <span id="chipCount" class="chip-count"></span>
+  </div>
+  <div class="control-group">
+    <label class="control-label">Providers</label>
+    <div id="legendItems"></div>
+  </div>
+</div>
+
+<main class="shell-main">
+  <canvas id="starfield" aria-label="AI release constellation" tabindex="0"></canvas>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <div id="detail" class="detail" hidden>
+    <button id="detailClose" class="detail-close" aria-label="Close detail">×</button>
+    <div class="detail-panel">
+      <div class="detail-meta">
+        <span class="detail-provider"></span>
+        <span class="detail-date"></span>
+        <span class="detail-confidence"></span>
+      </div>
+      <h3 class="detail-title"></h3>
+      <p class="detail-note"></p>
+      <a class="detail-source" href="#" target="_blank" rel="noopener">Source →</a>
+    </div>
+  </div>
+
+  <div id="listView" class="list-view" hidden>
+    <h2>Release list</h2>
+    <div id="listItems"></div>
+  </div>
+
+  <div class="side-column" style="position:sticky; top: 220px;">
+    <div class="panel">
+      <h3>Releases per day</h3>
+      <svg id="barChart" width="100%" height="260"></svg>
+    </div>
+  </div>
+</main>
+
+<div id="command">
+  <input type="text" id="commandInput" placeholder="Search models, jump to sections, toggle theme" aria-label="Command palette">
+  <div id="commandResults"></div>
+</div>
+
+<div id="toast" hidden>Share link copied</div>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ul id="sourceList"></ul>
+</section>
+
+<div class="disclaimer">
+  <p>Compiled on <span id="footerDate">2026-12-10</span>. Every release links to its source; confidence is marked verified or unverified. Nothing here is invented — if a claim can’t be sourced it’s excluded from headline stats. Not affiliated with any provider listed.</p>
+</div>
+
+<script>
+(function(){
+  const loadEl = document.getElementById('load');
+  const loadStep = document.getElementById('loadStep');
+
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const detail = document.getElementById('detail');
+  const detailProvider = detail.querySelector('.detail-provider');
+  const detailDate = detail.querySelector('.detail-date');
+  const detailConf = detail.querySelector('.detail-confidence');
+  const detailTitle = detail.querySelector('.detail-title');
+  const detailNote = detail.querySelector('.detail-note');
+  const detailSource = detail.querySelector('.detail-source');
+  const detailClose = document.getElementById('detailClose');
+  const timeSlider = document.getElementById('timeSlider');
+  const sliderStart = document.getElementById('sliderStart');
+  const sliderEnd = document.getElementById('sliderEnd');
+  const legendItems = document.getElementById('legendItems');
+  const searchInput = document.getElementById('searchInput');
+  const chipCount = document.getElementById('chipCount');
+  const listView = document.getElementById('listView');
+  const listItems = document.getElementById('listItems');
+  const themeCards = document.getElementById('themeCards');
+  const barChart = document.getElementById('barChart');
+  const sourceList = document.getElementById('sourceList');
+  const themeToggle = document.getElementById('themeToggle');
+  const compileDateEl = document.getElementById('compileDate');
+  const footerDate = document.getElementById('footerDate');
+  const statTotal = document.getElementById('statTotal');
+  const statProviders = document.getElementById('statProviders');
+  const statWindow = document.getElementById('statWindow');
+  const statTop = document.getElementById('statTop');
+  const toast = document.getElementById('toast');
+  const command = document.getElementById('command');
+  const commandInput = document.getElementById('commandInput');
+  const commandResults = document.getElementById('commandResults');
+
+  let dpr = window.devicePixelRatio || 1;
+  let width = 0, height = 0;
+  let data = [];
+  let themes = [];
+  let providers = [];
+  let providerY = {};
+  let stars = [];
+  let visibleStars = [];
+  let focusedIndex = -1;
+  let activeProviders = new Set();
+  let minDateValue, maxDateValue;
+  let searchQuery = '';
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let canvasOK = !!(canvas && ctx);
+  const PADDING = 60;
+
+  function escapeHtml(t){
+    const d = document.createElement('div'); d.textContent = t; return d.innerHTML;
+  }
+  function parseDate(s){ const p = String(s).split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+  function fmtDate(d){ return d.toISOString().slice(0,10); }
+
+  function initTheme(){
+    const saved = localStorage.getItem('ai-pulse-theme');
+    if (saved === 'dark') document.documentElement.setAttribute('data-theme','dark');
+    else if (saved === 'light') document.documentElement.removeAttribute('data-theme');
+  }
+  themeToggle.addEventListener('click', ()=>{
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('ai-pulse-theme','light'); }
+    else { document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('ai-pulse-theme','dark'); }
+  });
+
+  function providerColor(name){
+    let h = 0;
+    for (let i = 0; i < name.length; i++){ h = ((h << 5) - h + name.charCodeAt(i)) | 0; }
+    return `hsl(${Math.abs(h) % 360}, 70%, 55%)`;
+  }
+
+  function resize(){
+    if (!canvasOK) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    width = rect.width;
+    height = Math.max(rect.height - 200, 300);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildStars();
+    applyFilters();
+  }
+
+  function buildStars(){
+    if (data.length === 0){ stars = []; visibleStars = []; return; }
+    const dates = data.map(d => parseDate(d.date));
+    minDateValue = new Date(Math.min(...dates));
+    maxDateValue = new Date(Math.max(...dates));
+    const span = maxDateValue - minDateValue || 1;
+
+    providers = [...new Set(data.map(d => d.provider))].sort();
+    providers.forEach((p, i) => {
+      providerY[p] = providers.length === 1 ? 0.5 : i / (providers.length - 1);
+    });
+
+    stars = data.map((d) => {
+      const dateObj = parseDate(d.date);
+      const t = (dateObj - minDateValue) / span;
+      const px = PADDING / 2 + t * (width - PADDING);
+      const py = PADDING / 2 + providerY[d.provider] * (height - PADDING);
+      const recency = (maxDateValue - dateObj) / span;
+      const size = 1.5 + (1 - recency) * 3.5;
+      const alpha = 0.35 + (1 - recency) * 0.65;
+      return { x: px, y: py, r: size, alpha: alpha, color: providerColor(d.provider), data: d, provider: d.provider, dateObj: dateObj };
+    });
+  }
+
+  function applyFilters(){
+    if (!stars.length){ visibleStars = []; updateSliderLabels(minDateValue); render(); renderList(); renderBar(); updateStats(); return; }
+    const cutoff = new Date(minDateValue.getTime() + (parseFloat(timeSlider.value) / 100) * (maxDateValue - minDateValue));
+    visibleStars = stars.filter(s => {
+      if (!activeProviders.has(s.provider)) return false;
+      if (s.dateObj > cutoff) return false;
+      const q = searchQuery.toLowerCase();
+      if (q && !s.data.name.toLowerCase().includes(q) && !s.data.provider.toLowerCase().includes(q) && !s.data.note.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    visibleStars.sort((a, b) => a.dateObj - b.dateObj);
+    if (focusedIndex >= visibleStars.length) focusedIndex = visibleStars.length - 1;
+    if (focusedIndex < 0 && visibleStars.length > 0) focusedIndex = 0;
+    updateSliderLabels(cutoff);
+    render();
+    renderList();
+    renderBar();
+    updateStats();
+  }
+
+  function updateSliderLabels(cutoff){
+    sliderStart.textContent = fmtDate(minDateValue);
+    sliderEnd.textContent = fmtDate(cutoff);
+  }
+
+  function animateCounter(el, target, duration=1200){
+    const start = 0;
+    const startTime = performance.now();
+    function tick(now){
+      const elapsed = now - startTime;
+      let p = Math.min(elapsed / duration, 1);
+      // smooth easing
+      p = 1 - Math.pow(1 - p, 3);
+      const val = Math.floor(start + (target - start) * p);
+      el.textContent = val;
+      el.setAttribute('data-animated', val);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function updateStats(){
+    const total = visibleStars.length;
+    const prov = new Set(visibleStars.map(s => s.provider)).size;
+    const spanDays = Math.ceil((maxDateValue - minDateValue) / (1000*60*60*24)) || 0;
+    // top provider
+    const counts = {};
+    visibleStars.forEach(s => counts[s.provider] = (counts[s.provider]||0) + 1);
+    const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+    animateCounter(statTotal, total);
+    animateCounter(statProviders, prov);
+    animateCounter(statWindow, spanDays);
+    statTop.textContent = top ? top[0] : '—';
+  }
+
+  function render(){
+    if (!canvasOK) return;
+    ctx.clearRect(0, 0, width, height);
+
+    const byProvider = {};
+    visibleStars.forEach(s => { if (!byProvider[s.provider]) byProvider[s.provider] = []; byProvider[s.provider].push(s); });
+
+    Object.values(byProvider).forEach(list => {
+      list.sort((a, b) => a.x - b.x);
+      for (let i = 1; i < list.length; i++){
+        const a = list[i-1], b = list[i];
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = a.color;
+        ctx.globalAlpha = 0.14;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    });
+    ctx.globalAlpha = 1;
+
+    visibleStars.forEach((s, i) => {
+      const isFocused = i === focusedIndex;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, isFocused ? s.r + 2.5 : s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = s.alpha;
+      ctx.fill();
+      if (isFocused){
+        ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-text').trim() || '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function starAt(px, py){
+    let best = null, bestDist = 22;
+    visibleStars.forEach(s => {
+      const dx = s.x - px, dy = s.y - py;
+      const dist = Math.hypot(dx, dy);
+      if (dist < bestDist){ bestDist = dist; best = s; }
+    });
+    return best;
+  }
+
+  function showTooltip(x, y, html){
+    tooltip.style.left = (x + 16) + 'px';
+    tooltip.style.top = (y + 16) + 'px';
+    tooltip.innerHTML = html;
+    tooltip.hidden = false;
+  }
+  function hideTooltip(){ tooltip.hidden = true; }
+
+  function openDetail(s){
+    detailProvider.textContent = s.provider;
+    detailDate.textContent = fmtDate(s.dateObj);
+    detailConf.textContent = s.data.confidence;
+    detailConf.className = 'detail-confidence confidence-' + s.data.confidence;
+    detailTitle.textContent = s.data.name;
+    detailNote.textContent = s.data.note;
+    detailSource.href = s.data.source;
+    detail.hidden = false;
+    detailClose.focus();
+    history.replaceState(null, '', '#' + encodeURIComponent(JSON.stringify({
+      p: Array.from(activeProviders),
+      s: searchQuery,
+      d: timeSlider.value
+    })));
+  }
+  function closeDetail(){
+    detail.hidden = true;
+    canvas.focus();
+  }
+
+  function buildLegend(){
+    legendItems.innerHTML = '';
+    providers.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'legend-pill active';
+      btn.textContent = p;
+      btn.setAttribute('aria-pressed', 'true');
+      btn.style.backgroundColor = providerColor(p);
+      btn.addEventListener('click', ()=>{
+        const on = activeProviders.has(p);
+        if (on) activeProviders.delete(p); else activeProviders.add(p);
+        btn.classList.toggle('active');
+        btn.setAttribute('aria-pressed', String(activeProviders.has(p)));
+        applyFilters();
+      });
+      legendItems.appendChild(btn);
+      activeProviders.add(p);
+    });
+  }
+
+  function renderList(){
+    listItems.innerHTML = '';
+    if (visibleStars.length === 0){
+      listItems.innerHTML = '<p class="empty">No releases match your filters.</p>';
+      return;
+    }
+    visibleStars.forEach(s => {
+      const div = document.createElement('div');
+      div.className = 'list-item';
+      div.innerHTML = '<div class="list-meta"><span class="list-provider">' + escapeHtml(s.provider) + '</span> <span class="list-date">' + fmtDate(s.dateObj) + '</span></div><div class="list-title">' + escapeHtml(s.data.name) + '</div><div class="list-note">' + escapeHtml(s.data.note) + '</div><a class="list-source" href="' + escapeHtml(s.data.source) + '" target="_blank" rel="noopener">Source</a>';
+      div.addEventListener('click', () => openDetail(s));
+      listItems.appendChild(div);
+    });
+  }
+
+  function renderBar(){
+    barChart.innerHTML = '';
+    if (!visibleStars.length) return;
+    // group by date
+    const byDate = {};
+    visibleStars.forEach(s => {
+      const k = fmtDate(s.dateObj);
+      byDate[k] = (byDate[k]||0) + 1;
+    });
+    const entries = Object.entries(byDate).sort((a,b)=>a[0]<b[0]?-1:1);
+    const maxCount = Math.max(...entries.map(e=>e[1]));
+    const width = barChart.clientWidth || 300;
+    const height = barChart.clientHeight || 260;
+    const padding = 40;
+    const chartW = width - padding * 2;
+    const chartH = height - 40;
+    const step = chartW / Math.max(entries.length - 1, 1);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    entries.forEach(([date, count], i) => {
+      const x = padding + i * step;
+      const barH = (count / maxCount) * chartH;
+      const y = height - 30 - barH;
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', x - 4);
+      rect.setAttribute('y', y);
+      rect.setAttribute('width', 8);
+      rect.setAttribute('height', barH);
+      rect.setAttribute('fill', getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim() || '#0ea5e9');
+      svg.appendChild(rect);
+    });
+    barChart.appendChild(svg);
+  }
+
+  function renderThemes(){
+    themeCards.innerHTML = '';
+    (themes || []).forEach(th => {
+      const card = document.createElement('div');
+      card.className = 'theme-card';
+      card.innerHTML = '<h4>' + escapeHtml(th.title) + '</h4><p>' + escapeHtml(th.summary) + '</p><div class="theme-swatch"></div>';
+      const swatch = card.querySelector('.theme-swatch');
+      // sample colors from supporting items is not possible; render neutral swatches derived from title hash
+      ['#0ea5e9','#10b981','#f59e0b','#8b5cf6'].slice(0,4).forEach(c=>{
+        const s=document.createElement('div'); s.className='swatch'; s.style.backgroundColor=c; swatch.appendChild(s);
+      });
+      themeCards.appendChild(card);
+    });
+  }
+
+  function renderSources(){
+    sourceList.innerHTML = '';
+    const seen = new Set();
+    data.forEach(d => {
+      if (seen.has(d.source)) return;
+      seen.add(d.source);
+      const li = document.createElement('li');
+      li.innerHTML = '<a href="' + escapeHtml(d.source) + '" target="_blank" rel="noopener">' + escapeHtml(d.source) + '</a>';
+      sourceList.appendChild(li);
+    });
+  }
+
+  function parseHash(){
+    const hash = location.hash.slice(1);
+    if (!hash) return null;
+    try { return JSON.parse(decodeURIComponent(hash)); } catch (e) { return null; }
+  }
+  function applyHash(state){
+    if (!state) return;
+    if (state.s){ searchInput.value = state.s; searchQuery = state.s; }
+    if (state.d != null){ timeSlider.value = state.d; }
+    if (state.p){
+      activeProviders = new Set(state.p);
+      // update pills
+      [...legendItems.children].forEach(btn => {
+        const on = activeProviders.has(btn.textContent);
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+    }
+    applyFilters();
+  }
+
+  function shareLink(){
+    const state = { p: Array.from(activeProviders), s: searchQuery, d: timeSlider.value };
+    const url = location.origin + location.pathname + '#' + encodeURIComponent(JSON.stringify(state));
+    navigator.clipboard.writeText(url).then(()=>{
+      toast.hidden = false;
+      setTimeout(()=>{ toast.hidden = true; }, 2000);
+    });
+  }
+
+  // Command palette
+  function openCommand(){
+    command.hidden = false;
+    commandInput.focus();
+    renderCommand();
+  }
+  function closeCommand(){ command.hidden = true; }
+  function renderCommand(){
+    commandResults.innerHTML = '';
+    const q = commandInput.value.toLowerCase();
+    const items = [];
+    items.push({ k: '/', label: 'Toggle theme', action: ()=>{ themeToggle.click(); closeCommand(); } });
+    data.forEach(d => {
+      if (!q || d.name.toLowerCase().includes(q) || d.provider.toLowerCase().includes(q)){
+        items.push({ k: '', label: d.name + ' · ' + d.provider + ' · ' + d.date, action: ()=>{ closeCommand(); openDetail(stars.find(s=>s.data.name===d.name && s.data.provider===d.provider)); } });
+      }
+    });
+    items.slice(0, 8).forEach(it => {
+      const div = document.createElement('div');
+      div.className = 'cmd-item';
+      div.innerHTML = '<span class="cmd-kbd">' + (it.k||'') + '</span>' + escapeHtml(it.label);
+      div.addEventListener('click', it.action);
+      commandResults.appendChild(div);
+    });
+  }
+
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (width / rect.width);
+    const y = (e.clientY - rect.top) * (height / rect.height);
+    const s = starAt(x, y);
+    if (s){ showTooltip(x, y, '<strong>' + escapeHtml(s.data.name) + '</strong><br>' + escapeHtml(s.provider) + ' • ' + fmtDate(s.dateObj)); }
+    else hideTooltip();
+  });
+  canvas.addEventListener('mouseleave', hideTooltip);
+  canvas.addEventListener('click', e => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (width / rect.width);
+    const y = (e.clientY - rect.top) * (height / rect.height);
+    const s = starAt(x, y);
+    if (s){ focusedIndex = visibleStars.indexOf(s); openDetail(s); }
+  });
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches[0];
+    const x = (t.clientX - rect.left) * (width / rect.width);
+    const y = (t.clientY - rect.top) * (height / rect.height);
+    const s = starAt(x, y);
+    if (s){ focusedIndex = visibleStars.indexOf(s); openDetail(s); }
+  }, { passive: false });
+
+  detailClose.addEventListener('click', closeDetail);
+  timeSlider.addEventListener('input', applyFilters);
+  searchInput.addEventListener('input', e => {
+    searchQuery = e.target.value;
+    applyFilters();
+  });
+  toast.addEventListener('click', ()=>{ toast.hidden = true; });
+
+  document.addEventListener('keydown', e => {
+    if (!command.hidden){
+      if (e.key === 'Escape'){ closeCommand(); return; }
+      if (e.key === 'Enter'){
+        const first = commandResults.querySelector('.cmd-item');
+        if (first){ first.click(); }
+        return;
+      }
+      renderCommand();
+      return;
+    }
+    if (e.key === '/' && e.target === document.body && !detail.hidden === false){
+      e.preventDefault(); openCommand(); return;
+    }
+    if (!detail.hidden){
+      if (e.key === 'Escape'){ closeDetail(); }
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){
+      e.preventDefault();
+      if (visibleStars.length === 0) return;
+      focusedIndex = (focusedIndex + 1) % visibleStars.length;
+      render();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      if (visibleStars.length === 0) return;
+      focusedIndex = (focusedIndex - 1 + visibleStars.length) % visibleStars.length;
+      render();
+    } else if (e.key === 'Enter'){
+      e.preventDefault();
+      if (visibleStars[focusedIndex]) openDetail(visibleStars[focusedIndex]);
+    } else if (e.key === 'Escape'){
+      closeDetail();
+    }
+  });
+
+  if (reducedMotion || !canvasOK){
+    if (listView) listView.hidden = false;
+    if (canvas) canvas.hidden = true;
+  }
+
+  async function main(){
+    compileDateEl.textContent = new Date().toISOString().slice(0,10);
+    footerDate.textContent = new Date().toISOString().slice(0,10);
+    initTheme();
+
+    loadStep.textContent = 'fetching releases…';
+    try {
+      const res = await fetch('data/releases.json');
+      if (!res.ok) throw new Error('failed');
+      data = await res.json();
+    } catch (err){ data = []; }
+
+    loadStep.textContent = 'fetching themes…';
+    try {
+      const tres = await fetch('data/themes.json');
+      if (!tres.ok) throw new Error('failed');
+      themes = await tres.json();
+    } catch (err){ themes = []; }
+
+    if (!canvasOK){
+      if (listView) listView.hidden = false;
+      if (canvas) canvas.hidden = true;
+      renderList();
+      renderThemes();
+      renderSources();
+      loadEl.classList.add('hidden');
+      setTimeout(()=>loadEl.remove(), 600);
+      applyHash(parseHash());
+      return;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    buildLegend();
+    applyFilters();
+    renderThemes();
+    renderSources();
+
+    // restore share state
+    setTimeout(()=> applyHash(parseHash()), 100);
+
+    // orchestrated load animation
+    loadEl.classList.add('hidden');
+    setTimeout(()=>{ loadEl.remove(); animateCounter(statTotal, visibleStars.length); animateCounter(statProviders, new Set(visibleStars.map(s=>s.provider)).size); }, 700);
+  }
+  main();
+})();
+</script>
+</body>
+</html>

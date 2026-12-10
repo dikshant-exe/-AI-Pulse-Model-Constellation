@@ -1,0 +1,371 @@
+[
+  {
+    "date": "2026-12-04",
+    "name": "ElevenCreative Flows pipeline API",
+    "provider": "ElevenLabs",
+    "type": "product",
+    "note": "Chain image, video, voice, music, SFX, and lip sync in one API call.",
+    "source": "https://oquark.io/ai-rankings/en/launches/2026-12",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-04",
+    "name": "Ash",
+    "provider": "Physical AI",
+    "type": "model",
+    "note": "Leading Physical AI model built for the edge.",
+    "source": "https://oquark.io/ai-rankings/en/launches/2026-12",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-03",
+    "name": "MAI-Transcribe-2.5",
+    "provider": "Microsoft",
+    "type": "model",
+    "note": "Most accurate and fastest transcription model, covering 65 languages with up to 10,000 bias keywords; transcribes an hour of audio in under 6 seconds.",
+    "source": "https://oquark.io/ai-rankings/en/launches/2026-12",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-03",
+    "name": "Qwen vision-language product",
+    "provider": "Qwen",
+    "type": "product",
+    "note": "Qwen launch confirmed on 3 December 2026.",
+    "source": "https://oquark.io/ai-rankings/en/launches/2026-12",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-03",
+    "name": "Crash Dynamics",
+    "provider": "Mistral AI",
+    "type": "model",
+    "note": "Physics foundation model from Mistral's Forged models family.",
+    "source": "https://aibusinessweekly.net/p/mistral-ai-statistics",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-02",
+    "name": "Gemini 4 Live",
+    "provider": "Google",
+    "type": "model",
+    "note": "Voice model for fast replies and deeper reasoning; starts speaking in about 0.39 seconds.",
+    "source": "https://techpp.app/update-tracker/gemini-changelog",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-02",
+    "name": "Gemini 4 Live Translate",
+    "provider": "Google",
+    "type": "product",
+    "note": "Live speech-to-speech translation in 70+ languages; starts under 2 seconds.",
+    "source": "https://techpp.app/update-tracker/gemini-changelog",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-02",
+    "name": "Ergo",
+    "provider": "Amazon",
+    "type": "model",
+    "note": "Open-weight model announced at AWS re:Invent.",
+    "source": "https://firmatic.nl/en/blog/ai-news-december-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-02",
+    "name": "Claude Managed Agents for Amazon Bedrock",
+    "provider": "Anthropic",
+    "type": "product",
+    "note": "Build and run Claude agents inside AWS; public preview.",
+    "source": "https://www.elitegrowthmarketing.com/blog/new-ai-tools-december-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-02",
+    "name": "Salesforce plugin for ChatGPT",
+    "provider": "OpenAI",
+    "type": "product",
+    "note": "Salesforce CRM work inside ChatGPT and dots; beta.",
+    "source": "https://www.elitegrowthmarketing.com/blog/new-ai-tools-december-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-02",
+    "name": "OpenShell",
+    "provider": "NVIDIA",
+    "type": "product",
+    "note": "Locked-down space where AI agents run under your own security rules.",
+    "source": "https://www.elitegrowthmarketing.com/blog/new-ai-tools-december-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "medgemma-2-E4B-it",
+    "provider": "Google",
+    "type": "model",
+    "note": "Medical LLM released by Google.",
+    "source": "https://aiflashreport.com/timeline",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "medgemma-2-26B-A4B-it",
+    "provider": "Google",
+    "type": "model",
+    "note": "Medical LLM released by Google.",
+    "source": "https://aiflashreport.com/timeline",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-30",
+    "name": "Next frontier model pretraining delay",
+    "provider": "Anthropic",
+    "type": "product",
+    "note": "Pretraining of the next frontier model delayed from November to at least January 2027.",
+    "source": "https://llmodds.com/market/anthropic-claude-6-by-mar-31-2027",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-30",
+    "name": "Gemini 4 Neon in Search AI Mode",
+    "provider": "Google",
+    "type": "product",
+    "note": "Neon now available globally in Search AI Mode for Pro and Ultra subscribers.",
+    "source": "https://www.explainx.ai/blog/google-gemini-4-neon-search-ai-mode-global-december-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-30",
+    "name": "Multimodal Embed",
+    "provider": "Mistral AI",
+    "type": "model",
+    "note": "Open-weight multimodal embedding model with 1.2 billion parameters.",
+    "source": "https://aibusinessweekly.net/p/mistral-ai-statistics",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-24",
+    "name": "GPT-6 Astra Healthcare",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Healthcare variant of GPT-6 Astra.",
+    "source": "https://noometry.com/model-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-24",
+    "name": "GPT-6.1 Sol Healthcare",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Healthcare variant of GPT-6.1 Sol.",
+    "source": "https://noometry.com/model-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-24",
+    "name": "GPT-6.2 Astra Healthcare",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Healthcare variant of GPT-6.2 Astra.",
+    "source": "https://noometry.com/model-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-24",
+    "name": "GPT-6.2 Sol Healthcare",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Healthcare variant of GPT-6.2 Sol.",
+    "source": "https://noometry.com/model-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-23",
+    "name": "GLM-5.4",
+    "provider": "Z.ai",
+    "type": "model",
+    "note": "Live for coding-plan users; API arrives after a security review. ~3-trillion-parameter GLM-5.5 expected in December.",
+    "source": "https://getleadwave.io/blog/new-llm-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-20",
+    "name": "Pixtral Large",
+    "provider": "Mistral AI",
+    "type": "model",
+    "note": "Released; not yet benchmarked on the leaderboard.",
+    "source": "https://llmbenchmark.ai/model-updates",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-20",
+    "name": "Inkling 2 Mini",
+    "provider": "Thinking Machines Lab",
+    "type": "model",
+    "note": "Open weights under Apache 2.0.",
+    "source": "https://getleadwave.io/blog/new-llm-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-19",
+    "name": "LingSante 3.1 Air VL",
+    "provider": "inclusionAI",
+    "type": "model",
+    "note": "Open weights release.",
+    "source": "https://noometry.com/model-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-18",
+    "name": "Gemini 4 Neon",
+    "provider": "Google",
+    "type": "model",
+    "note": "Frontier-level model for coding, knowledge work, and science; 1-million-token context window.",
+    "source": "https://learnaiplainly.net/ai-model-releases.html",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-17",
+    "name": "GPT-6.2 Astra",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Frontier model for the hardest projects; $8 per million input tokens and $40 per million output tokens.",
+    "source": "https://firmatic.nl/en/blog/ai-news-december-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-17",
+    "name": "GPT-6.2 Sol",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Efficient everyday model; $2 per million input tokens and $10 per million output tokens.",
+    "source": "https://firmatic.nl/en/blog/ai-news-december-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-17",
+    "name": "GPT-6.2 Astra Pro",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Pro variant of GPT-6.2 Astra.",
+    "source": "https://llmbenchmark.ai/model-updates",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-17",
+    "name": "GPT-6.2 Sol Pro",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Pro variant of GPT-6.2 Sol.",
+    "source": "https://llmbenchmark.ai/model-updates",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-16",
+    "name": "Qwen4 Max",
+    "provider": "Qwen",
+    "type": "model",
+    "note": "First Qwen4 model; 2.4 trillion parameters and a 1-million-token context window.",
+    "source": "https://getleadwave.io/blog/new-llm-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-16",
+    "name": "Hy4 flash",
+    "provider": "Tencent",
+    "type": "model",
+    "note": "Open weights; web design focus.",
+    "source": "https://llmbenchmark.ai/model-updates",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-13",
+    "name": "Ling 3.2 Flash",
+    "provider": "inclusionAI",
+    "type": "model",
+    "note": "Results on 6 boards.",
+    "source": "https://llmbenchmark.ai/model-updates",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-12",
+    "name": "Gemini 4 Hydrogen",
+    "provider": "Google",
+    "type": "model",
+    "note": "Fast model for everyday coding and agentic workflows.",
+    "source": "https://learnaiplainly.net/ai-model-releases.html",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-10",
+    "name": "ERNIE-5.5-Flash-Preview",
+    "provider": "Baidu",
+    "type": "model",
+    "note": "Results on 12 boards.",
+    "source": "https://llmbenchmark.ai/model-updates",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-10",
+    "name": "ERNIE-Light-DT-1.0",
+    "provider": "Baidu",
+    "type": "model",
+    "note": "Results on 1 board.",
+    "source": "https://llmbenchmark.ai/model-updates",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-10",
+    "name": "Gemini 4 Carbon",
+    "provider": "Google",
+    "type": "model",
+    "note": "Google's strongest model, now available to developers and enterprises.",
+    "source": "https://learnaiplainly.net/ai-model-releases.html",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-09",
+    "name": "Claude Fable 5.2",
+    "provider": "Anthropic",
+    "type": "model",
+    "note": "New flagship for demanding reasoning and long agentic work; #1 of 122, score 89.0.",
+    "source": "https://www.anthropic.com/news/models",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-09",
+    "name": "Claude Mythos 5.2",
+    "provider": "Anthropic",
+    "type": "model",
+    "note": "Same underlying model as Fable 5.2; limited to vetted cybersecurity and life-sciences organisations.",
+    "source": "https://www.anthropic.com/news/models",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-05",
+    "name": "Mistral Studio expansion",
+    "provider": "Mistral AI",
+    "type": "product",
+    "note": "Expansion of the Mistral Studio platform.",
+    "source": "https://aibusinessweekly.net/p/mistral-ai-statistics",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Hy4",
+    "provider": "Tencent",
+    "type": "model",
+    "note": "Open weights; multimodal.",
+    "source": "https://getleadwave.io/blog/new-llm-releases",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-11-02",
+    "name": "Gemini 2.5 Pro and 2.5 Flash deprecation",
+    "provider": "Google",
+    "type": "product",
+    "note": "Deprecated in the Gemini API; auto-routes to newer models from 2026-12-01.",
+    "source": "https://hidekazu-konishi.com/entry/google_gemini_model_release_timeline.html",
+    "confidence": "verified"
+  }
+]

@@ -1,5 +1,140 @@
 [
   {
+    "date": "2026-12-12",
+    "name": "Bienenelfe-Mini",
+    "provider": "Aleph Alpha",
+    "type": "model",
+    "note": "Open-weight English-German reasoning model for research; 11.9 billion total parameters, 0.65 billion active parameters, Apache 2.0 checkpoints.",
+    "source": "https://aleph-alpha.com/en/blog/bienenelfe-mini",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-11",
+    "name": "GPT-6.3 Astra",
+    "provider": "OpenAI",
+    "type": "model",
+    "note": "Model for coding, visual design, and analysis with direct audio and video understanding; follows project conventions and runs extended tasks via Persistent mode.",
+    "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-11",
+    "name": "AlphaFold Kinome",
+    "provider": "Google",
+    "type": "model",
+    "note": "Research model cataloging more than 150 million kinase signaling predictions; bibliographic record, no public weights or inference API.",
+    "source": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "Gemini Transcribe Live 1",
+    "provider": "Google",
+    "type": "model",
+    "note": "Real-time streaming speech-to-text model with custom vocabulary support and speaker separation.",
+    "source": "https://aistudio.google.com/docs/changelog#12-10-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "Gemini Transcribe 1",
+    "provider": "Google",
+    "type": "model",
+    "note": "Batch audio transcription model supporting up to 1,000 custom terms with timestamps and speaker separation.",
+    "source": "https://aistudio.google.com/docs/changelog#12-10-2026",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "Grafana Gavel-1",
+    "provider": "Grafana Labs",
+    "type": "model",
+    "note": "Family of decision models that classify whether an AI agent fulfilled a user request; open weights release.",
+    "source": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "Grafana O11y-1 Flash",
+    "provider": "Grafana Labs",
+    "type": "model",
+    "note": "Open-weight observability model fine-tuned from Qwen3.8-27B; helps agents build dashboards, write queries, and investigate incidents; Apache 2.0.",
+    "source": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "QVAC TranscribePsy2",
+    "provider": "Tether AI Research",
+    "type": "model",
+    "note": "Open-weight speech-recognition family: 627M-parameter model for 25 European languages and 254M-parameter model for eight languages; Apache 2.0.",
+    "source": "https://huggingface.co/blog/qvac/transcribepsy2",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "ZAYA1.5-8B-Diffusion",
+    "provider": "Zyphra",
+    "type": "model",
+    "note": "Self-speculative diffusion language model decoding up to 2.1x faster than standard autoregressive systems; 8.8B total / 1.3B active parameters; Apache 2.0.",
+    "source": "https://zyphra.com/our-work/zaya1.5-8b-diffusion",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "Universal Brain Model",
+    "provider": "Meta",
+    "type": "model",
+    "note": "One model for five kinds of brain recordings; open-sourced research release.",
+    "source": "https://blog.jiufeng.ai/blog/ai-news-2026-12-10-evening#meta-open-sources-universal-brain-model-one-model-for-five-kinds-of-brain-recordings",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "Muse Ember 1.1",
+    "provider": "Meta",
+    "type": "model",
+    "note": "Intelligence score of 41; priced at $0.07 per million input tokens.",
+    "source": "https://blog.jiufeng.ai/blog/ai-news-2026-12-10#meta-releases-muse-ember-11-score-of-41-007-per-million-input-tokens",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-10",
+    "name": "SkyAudio",
+    "provider": "Kunlun Tech",
+    "type": "model",
+    "note": "Audio understanding, generation, and editing model from Skywork.",
+    "source": "https://blog.jiufeng.ai/blog/ai-news-2026-12-10#kunlun-techs-skywork-releases-skyaudio-for-audio-understanding-generation-and-editing",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-09",
+    "name": "FLUX 3.1 Video",
+    "provider": "Black Forest Labs",
+    "type": "model",
+    "note": "Generally available text-to-video, start-frame animation, video editing, and generation with synchronized audio.",
+    "source": "https://ideogram.ai/models/4.6-dev/",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-09",
+    "name": "Nano Banana 3",
+    "provider": "Google",
+    "type": "model",
+    "note": "Image editing and refinement model available in Google Search with improved instruction following and character consistency.",
+    "source": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+    "confidence": "verified"
+  },
+  {
+    "date": "2026-12-09",
+    "name": "MiniMax M4",
+    "provider": "MiniMax",
+    "type": "model",
+    "note": "Top-tier model; only Chinese model in the CAICT FangSheng December top ten ranking.",
+    "source": "https://blog.jiufeng.ai/blog/ai-news-2026-12-09-evening#caict-fangsheng-december-ranking-minimax-m4-the-only-chinese-model-in-top-ten",
+    "confidence": "verified"
+  },
+  {
     "date": "2026-12-04",
     "name": "ElevenCreative Flows pipeline API",
     "provider": "ElevenLabs",
